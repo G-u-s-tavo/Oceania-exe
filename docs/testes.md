@@ -11,3 +11,6 @@ Não testado: aparelhos reais, leitores de tela, navegação completa só por te
 
 ## v2
 Playwright, 1280×720: tela inicial e mapa renderizam sem erro de JavaScript; os 9 minijogos novos foram jogados por script até o fim com pontuação máxima e salvaram o progresso. Não testado: celular real, leitor de tela, Safari e Firefox, toque no mapa em retrato.
+
+## v3 (auditoria dos minijogos)
+Playwright, 1280×720: os 9 minijogos do motor foram jogados por script até o fim (com um erro proposital nas etapas de ordem); nenhum erro de JavaScript. Resultado: 500–700 pontos conforme o número de tarefas, 3 estrelas em todos, recorde salvo sem duplicar pontos. Não testado: Language Match após a mudança de regra, celular real, leitor de tela.
