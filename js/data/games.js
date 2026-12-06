@@ -6,9 +6,9 @@
   O.data.games = {
     nzl: { title: 'Kapa haka e te reo Māori', stages: [
       { type: 'order', title: 'Linha do tempo da revitalização', help: 'Clique nos marcos do primeiro ao último.', items: [
-        { t: '1972: petição em defesa da língua', x: 'A mobilização de 1972 é um dos marcos da revitalização.' },
-        { t: '1982: primeiro kōhanga reo', x: 'Foi o início da imersão linguística para crianças.' },
-        { t: '1987: te reo Māori vira língua oficial', x: 'Hoje é uma das três línguas oficiais, ao lado do inglês e da NZSL.' }] },
+        { t: 'Petição em defesa da língua', x: 'A mobilização de 1972 é um dos marcos da revitalização.' },
+        { t: 'Primeiro kōhanga reo', x: 'Foi o início da imersão linguística para crianças.' },
+        { t: 'Te reo Māori vira língua oficial', x: 'Hoje é uma das três línguas oficiais, ao lado do inglês e da NZSL.' }] },
       { type: 'pick', title: 'Artes e celebrações', help: 'Escolha a resposta certa.', q: [
         { q: 'O kapa haka se resume ao haka dos jogos esportivos?', o: ['Sim, é só o haka', 'Não: pode reunir haka, waiata, karanga, pao e discurso formal'], a: 1, x: 'É uma forma coletiva de artes performáticas Māori.' },
         { q: 'Com que frequência acontece o Te Matatini?', o: ['Todo ano', 'A cada dois anos (bienal)', 'A cada dez anos'], a: 1, x: 'É um festival bienal de kapa haka, com origem em 1972.' },
