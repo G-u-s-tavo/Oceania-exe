@@ -82,11 +82,11 @@
     if (!built) return;
     const s = O.save.get(), n = T().length;
     if (s.done.length >= n && O.save.badge('tesouro')) O.ui.live('Selo Tesouro das Vozes conquistado.');
-    $('#a-prog').textContent = s.visited.length + '/' + n + ' territórios · ' + s.score + ' pts';
+    $('#a-prog').textContent = s.visited.length + '/' + n + ' territórios · ' + s.score + ' pts · ' + O.save.starsTotal() + '★';
     pins.querySelectorAll('.pin').forEach(b => {
       const t = T().find(x => x.id === b.dataset.id), v = s.visited.includes(t.id), d = s.done.includes(t.id);
       b.classList.toggle('d', d); b.classList.toggle('v', v && !d); b.classList.toggle('on', t.id === sel);
-      b.setAttribute('aria-label', t.nome + ', ' + t.reg + (d ? ', minijogo concluído' : v ? ', visitado' : ', ainda não visitado'));
+      b.setAttribute('aria-label', t.nome + ', ' + t.reg + (d ? ', minijogo concluído, ' + ((s.best[t.id] || {}).stars || 0) + ' de 3 estrelas' : v ? ', visitado' : ', ainda não visitado'));
     });
   }
 
@@ -118,7 +118,7 @@
       '<dl>' + sec + '</dl><p class="src">Fontes no relatório: ' + t.src.join(', ') + ' (veja o Arquivo cultural)</p>' +
       '<div class="found"><b>Descoberta: ' + t.find.t + '</b><p>' + t.find.x + '</p></div>' +
       '<div class="acts">' + ((O.games && O.games[id]) || []).map((x, i) => '<button class="btn" data-g="' + i + '">' + x.label + '</button>').join('') + '<button class="btn sm" data-a="prev">‹ Anterior</button><button class="btn sm" data-a="next">Próximo ›</button><button class="btn sm" data-a="all">Mapa geral</button></div>' +
-      '<p class="soon">' + (O.save.get().done.includes(id) ? 'Minijogo concluído neste território.' : 'Cada X do mapa guarda um minijogo.') + '</p></div>';
+      '<p class="soon">' + (O.save.get().done.includes(id) ? 'Minijogo concluído neste território' + (O.save.get().best[id] ? ': recorde de ' + O.save.get().best[id].score + ' pontos, ' + O.rules.label(O.save.get().best[id].stars) + '.' : '.') : 'Cada X do mapa guarda um minijogo.') + '</p></div>';
     const w = t.win || 64, h = w * 9 / 16, c = sheet.querySelector('#sh-cv').getContext('2d');
     c.imageSmoothingEnabled = false;
     c.drawImage(mapC, Math.max(0, Math.min(320 - w, q[0] - w / 2)), Math.max(0, Math.min(180 - h, q[1] - h / 2)), w, h, 0, 0, 128, 72);
