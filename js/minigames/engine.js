@@ -11,7 +11,17 @@
     let si = 0, score = 0, tries = 0, timer = 0;
     const max = G.stages.reduce((a, s) => a + size(s) * 100, 0);
     const say = m => { box.querySelector('.fb').textContent = m; };
-    const gain = () => { const g = tries ? 50 : 100; tries = 0; score += g; box.querySelector('#sc').textContent = score; return g; };
+        const gain = () => {
+      const before = Math.round(completedTasks * max / totalTasks);
+      completedTasks++;
+      const after = Math.round(completedTasks * max / totalTasks);
+      const base = after - before;
+      const g = tries ? Math.floor(base / 2) : base;
+      tries = 0;
+      score += g;
+      box.querySelector('#sc').textContent = score;
+      return g;
+    };
     const bad = b => { tries++; b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); };
     const frame = (s, body, hint) => {
       clearInterval(timer);
