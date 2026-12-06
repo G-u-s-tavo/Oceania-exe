@@ -4,7 +4,7 @@
   'use strict';
   O.data = O.data || {};
   O.data.games = {
-    nzl: { title: 'Kapa haka e te reo Māori', stages: [
+    nzl: { title: 'Kapa haka e te reo Māori', maxScore: 600, stages: [
       { type: 'order', title: 'Linha do tempo da revitalização', help: 'Clique nos marcos do primeiro ao último.', items: [
         { t: 'Petição em defesa da língua', x: 'A mobilização de 1972 é um dos marcos da revitalização.' },
         { t: 'Primeiro kōhanga reo', x: 'Foi o início da imersão linguística para crianças.' },
