@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OCEANIA.EXE — Atlas das Vozes</title>
+<meta name="description" content="Jogo educativo em pixel art sobre línguas e expressões culturais da Oceania.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Gaegu:wght@400;700&family=Nunito:wght@400;700;800&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <section id="title" class="scene" aria-label="Tela inicial">
+    <h1 class="sr">OCEANIA.EXE — Atlas das Vozes</h1>
+    <div class="wrap">
+      <div class="stage"><canvas id="cv-title" width="320" height="180" role="img" aria-label="Praia tropical em pixel art: palmeira, hibiscos, coco com bebida, guarda-sol e espreguiçadeira na areia, veleiro e ilha vulcânica ao fundo"></canvas></div>
+      <div class="menu-zone">
+        <nav class="menu" aria-label="Menu principal">
+          <button class="btn big" id="b-start">Iniciar expedição</button>
+          <button class="btn" id="b-continue">Continuar</button>
+          <button class="btn" id="b-notebook">Caderno</button>
+          <button class="btn" id="b-archive">Arquivo</button>
+          <button class="btn" id="b-credits">Créditos</button>
+        </nav>
+        <label class="opt"><input type="checkbox" id="o-reduce"> Reduzir animações</label>
+      </div>
+      <div class="koala"><canvas id="cv-koala" width="180" height="146" role="img" aria-label="Coala dormindo num galho que vem da direita, soprando uma bolha pelo nariz"></canvas></div>
+    </div>
+  </section>
+
+  <section id="atlas" class="scene" hidden aria-label="Atlas da Oceania">
+    <header class="bar">
+      <button class="btn sm" id="a-home">Tela inicial</button>
+      <h2>Atlas da Oceania</h2>
+      <span class="chip" id="a-prog"></span>
+      <button class="btn sm" id="a-zin" aria-label="Aproximar o mapa">Aproximar +</button>
+      <button class="btn sm" id="a-zout" aria-label="Afastar o mapa">Afastar −</button>
+      <button class="btn sm" id="a-all">Mapa geral</button>
+      <button class="btn sm" id="a-nb">Caderno</button>
+    </header>
+    <div class="atlas-body">
+      <div class="map-scroll" id="map-scroll">
+        <div class="map" id="map">
+          <canvas id="cv-atlas" width="320" height="180" role="img" aria-label="Mapa do tesouro em pixel art, em pergaminho, com a Oceania, uma rota tracejada, bússola e um navio pirata"></canvas>
+          <div id="pins"></div>
+        </div>
+      </div>
+      <aside class="sheet" id="sheet" aria-label="Ficha territorial"></aside>
+    </div>
+  </section>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <div class="dlg">
+    <header class="dlg-h"><h2 id="dlg-t"></h2><button class="btn sm" id="dlg-x">Fechar</button></header>
+    <div id="dlg-b"></div>
+  </div>
+</dialog>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+
+<script src="js/systems/save.js"></script>
+<script src="js/data/territories.js"></script>
+<script src="js/data/archive.js"></script>
+<script src="js/data/language-match.js"></script>
+<script src="js/data/games.js"></script>
+<script src="js/engine/pixel.js"></script>
+<script src="js/engine/beach.js"></script>
+<script src="js/engine/koala.js"></script>
+<script src="js/engine/treasure.js"></script>
+<script src="js/scenes/title.js"></script>
+<script src="js/scenes/atlas.js"></script>
+<script src="js/minigames/language-match.js"></script>
+<script src="js/minigames/engine.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
