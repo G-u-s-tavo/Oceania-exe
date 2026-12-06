@@ -20,8 +20,8 @@
     }
 
     function finish() {
-      const max = rounds.reduce((a, x) => a + x.pairs.length * 100, 0), stars = score >= max * 0.9 ? 3 : score >= max * 0.6 ? 2 : 1;
-      O.save.score(score); O.save.lm(score); O.save.find('lm'); O.save.badge('lingua-viva'); O.save.done('aus'); O.save.log('Concluiu o Language Match com ' + score + ' pontos');
+      const max = rounds.reduce((a, x) => a + x.pairs.length * O.rules.POINTS, 0), stars = O.rules.stars(score, max), res = O.save.result('aus', score, max, stars);
+      O.save.lm(score); O.save.find('lm'); O.save.badge('lingua-viva'); O.save.done('aus'); O.save.log('Concluiu o Language Match com ' + score + ' pontos');
       box.innerHTML = '<p class="lm-h">Language Match concluído</p><p class="fb" role="status">Pontuação: <b>' + score + ' de ' + max + '</b> · ' + stars + ' de 3 estrelas. Selo Língua Viva conquistado.</p>' +
         '<div class="found"><b>Descoberta: ' + O.data.lmFind.split(': ')[0] + '</b><p>' + O.data.lmFind.split(': ')[1] + '</p></div>' +
         '<div class="acts"><button class="btn" id="lm-again">Jogar de novo</button><button class="btn" id="lm-back">Voltar ao atlas</button></div>';
@@ -41,7 +41,7 @@
       if (sel === null) { say('Escolha primeiro um termo na coluna da esquerda.'); return; }
       const ri = +b.dataset.r;
       if (ri === sel) {
-        const gain = tries[sel] ? 50 : 100; score += gain; done.add(sel);
+        const gain = tries[sel] ? O.rules.half : O.rules.POINTS; score += gain; done.add(sel);
         [box.querySelector('[data-l="' + sel + '"]'), b].forEach(x => { x.classList.add('ok'); x.disabled = true; x.setAttribute('aria-pressed', 'true'); });
         say('Correto! +' + gain + ' pontos. ' + R.pairs[sel][2]); box.querySelector('#lm-sc').textContent = score; sel = null;
         if (done.size === R.pairs.length) {
@@ -51,7 +51,7 @@
         }
       } else {
         tries[sel] = (tries[sel] || 0) + 1; b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad');
-        say('Ainda não: essa combinação não corresponde. Releia o termo e tente outra opção (a segunda tentativa vale 50 pontos).');
+        say('Ainda não: essa combinação não corresponde. Releia o termo e tente outra opção (com erro, o acerto vale 50 pontos).');
       }
     });
     round(); O.ui.dialog('Language Match', box);
