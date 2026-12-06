@@ -42,7 +42,8 @@
   function credits() {
     dialog('Créditos', el('<p><b>OCEANIA.EXE — Atlas das Vozes</b></p><p>Jogo educativo da turma de Informática 1 — Escola Estadual de Educação Profissional Jeová Costa Lima, Russas–CE — COMIC 2026.</p>' +
       '<p>Conteúdo baseado no relatório “Atlas das Vozes: línguas e expressões culturais da Oceania”. A Oceania não é uma unidade cultural nem uma tradição congelada: é uma região de sociedades vivas, com muitas línguas e formas próprias de conhecimento.</p>' +
-      '<p>Arte: pixel art desenhada em código (Canvas 2D), sem imagens externas. Tipografia: Fraunces, Gaegu, Nunito e Fira Code (Google Fonts, licença OFL). Código em HTML, CSS e JavaScript nativos.</p>'));
+      '<p>Arte: pixel art desenhada em código (Canvas 2D), sem imagens externas. Tipografia: Fraunces, Gaegu, Nunito e Fira Code (Google Fonts, licença OFL). Código em HTML, CSS e JavaScript nativos.</p>' +
+      '<p>© 2026 Gustavo Santos - Projeto de game desenvolvido para a COMIC com o tema Oceania<p>'));
   }
 
   $('#b-start').onclick = () => O.title.leave(() => show('atlas'));
