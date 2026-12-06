@@ -4,6 +4,8 @@ Jogo web educativo em pixel art sobre línguas e expressões culturais da Oceani
 
 Projeto estático: HTML, CSS e JavaScript nativos, Canvas 2D, sem bibliotecas, sem backend e sem imagens externas (toda a pixel art é desenhada em código, em 320×180 e escalada com `image-rendering: pixelated`). Só as fontes vêm do Google Fonts (com fallbacks).
 
+## © 2026 Gustavo Santos
+
 ## Como executar
 - Abra `index.html` no navegador, ou rode `python3 -m http.server` na pasta e acesse `http://localhost:8000`.
 
