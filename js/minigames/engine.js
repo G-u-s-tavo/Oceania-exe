@@ -8,24 +8,31 @@
 
   function run(id) {
     const G = O.data.games[id], T = O.data.territories.find(t => t.id === id), box = document.createElement('div');
-    let si = 0, score = 0, tries = 0, timer = 0;
-    const max = G.stages.reduce((a, s) => a + size(s) * 100, 0);
-    const say = m => { box.querySelector('.fb').textContent = m; };
-        const gain = () => {
+    let si = 0, score = 0, tries = 0, timer = 0, completedTasks = 0;
+    const totalTasks = Number.isInteger(G.scoreTasks) ? G.scoreTasks : G.stages.reduce((a, s) => a + size(s), 0);
+    const max = Number.isFinite(G.maxScore) ? G.maxScore : totalTasks * 100;
+    const starCount = Number.isInteger(G.starCount) ? G.starCount : 3;
+    const say = m => { const fb = box.querySelector('.fb'); if (fb) fb.textContent = m; };
+    const gain = () => {
       const before = Math.round(completedTasks * max / totalTasks);
       completedTasks++;
       const after = Math.round(completedTasks * max / totalTasks);
-      const base = after - before;
-      const g = tries ? Math.floor(base / 2) : base;
-      tries = 0;
-      score += g;
-      box.querySelector('#sc').textContent = score;
+      const fullGain = after - before;
+      const g = tries ? Math.floor(fullGain / 2) : fullGain;
+      tries = 0; score += g;
+      const scoreEl = box.querySelector('#sc'); if (scoreEl) scoreEl.textContent = score;
+      const progressEl = box.querySelector('#task-progress');
+      if (progressEl) progressEl.textContent = 'Perguntas respondidas: ' + completedTasks + ' de ' + totalTasks;
       return g;
     };
     const bad = b => { tries++; b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); };
     const frame = (s, body, hint) => {
       clearInterval(timer);
-      box.innerHTML = '<p class="lm-h">Etapa ' + (si + 1) + ' de ' + G.stages.length + ' — ' + esc(s.title) + '</p><p>' + esc(s.help) + '</p>' + body +
+      const heading = s.type === 'pick'
+        ? esc(s.title)
+        : 'Etapa ' + (si + 1) + ' de ' + G.stages.length + ' — ' + esc(s.title);
+      box.innerHTML = '<p class="lm-h">' + heading + '</p><p>' + esc(s.help) + '</p>' +
+        '<p class="chip" id="task-progress">Perguntas respondidas: ' + completedTasks + ' de ' + totalTasks + '</p>' + body +
         '<p class="fb" role="status" aria-live="polite">' + hint + '</p><p class="chip">Pontos: <span id="sc">' + score + '</span></p><div class="acts"></div>';
     };
     const more = (label, fn) => { const a = box.querySelector('.acts'); a.innerHTML = '<button class="btn">' + label + '</button>'; a.firstChild.onclick = fn; a.firstChild.focus(); };
@@ -38,7 +45,7 @@
         frame(s, '<div class="col-list ord">' + idx.map(i => '<button class="card" data-i="' + i + '">' + esc(s.items[i].t) + '</button>').join('') + '</div>', 'Clique primeiro no que vem antes.');
         box.onclick = e => { const b = e.target.closest('button.card'); if (!b || b.disabled) return; const i = +b.dataset.i;
           if (i !== n) { bad(b); say('Ainda não. Pense no que vem antes e tente outro.'); return; }
-          const g = gain(); b.classList.add('ok'); b.disabled = true; b.textContent = (n + 1) + '. ' + s.items[i].t; say('Correto! +' + g + ' pontos. ' + s.items[i].x); if (++n === s.items.length) endStage(); };
+          b.classList.add('ok'); b.disabled = true; b.textContent = (n + 1) + '. ' + s.items[i].t; say('Correto! ' + s.items[i].x); if (++n === s.items.length) endStage(); };
       },
       pairs(s) {
         const idx = s.pairs.map((_, i) => i), right = sh(idx.slice()); let sel = null, n = 0;
@@ -51,7 +58,7 @@
       },
       pick(s) {
         let q = 0;
-        const show = () => { const Q = s.q[q]; frame(s, '<p class="lm-h">' + esc(Q.q) + '</p>' + list(Q.o), 'Pergunta ' + (q + 1) + ' de ' + s.q.length + '.'); };
+        const show = () => { const Q = s.q[q]; frame(s, '<p class="lm-h">Pergunta ' + (q + 1) + ' de ' + s.q.length + '</p><p>' + esc(Q.q) + '</p>' + list(Q.o), 'Responda à pergunta para avançar.'); };
         show();
         box.onclick = e => { const b = e.target.closest('button.card'); if (!b || b.disabled) return; const Q = s.q[q];
           if (+b.dataset.i !== Q.a) { b.disabled = true; bad(b); say('Ainda não. Tente outra opção (a segunda tentativa vale 50 pontos).'); return; }
@@ -77,14 +84,17 @@
     };
     function go() { box.onclick = null; kinds[G.stages[si].type](G.stages[si]); }
     function fin() {
-      clearInterval(timer); const stars = score >= max * 0.9 ? 3 : score >= max * 0.6 ? 2 : 1, first = !O.save.get().done.includes(id);
-      O.save.score(score); O.save.done(id); O.save.find('g-' + id); O.save.log('Concluiu o minijogo de ' + T.nome + ' com ' + score + ' pontos');
+      clearInterval(timer);
+      const stars = Math.min(starCount, Math.floor((score / max) * starCount + 1e-9));
+      const first = !O.save.get().done.includes(id);
+      if (first) O.save.score(score);
+      O.save.done(id); O.save.find('g-' + id); O.save.log('Concluiu o minijogo de ' + T.nome + ' com ' + score + ' pontos');
       const all = O.save.get().done.length >= O.data.territories.length;
       box.onclick = null;
-      box.innerHTML = '<p class="lm-h">' + esc(G.title) + ' concluído</p><p class="fb" role="status">Pontuação: <b>' + score + ' de ' + max + '</b> · ' + stars + ' de 3 estrelas.</p>' +
+      box.innerHTML = '<p class="lm-h">' + esc(G.title) + ' concluído</p><p class="fb" role="status">Pontuação: <b>' + score + ' de ' + max + '</b> · ' + stars + ' de ' + starCount + ' estrelas.</p>' +
         '<div class="found"><b>Descoberta: ' + esc(T.find.t) + '</b><p>' + esc(T.find.x) + '</p></div>' + (all ? '<div class="found"><b>Tesouro das Vozes</b><p>Você concluiu os minijogos de todos os territórios.</p></div>' : '') +
         '<div class="acts"><button class="btn" id="g-again">Jogar de novo</button><button class="btn" id="g-back">Voltar ao mapa</button></div>';
-      box.querySelector('#g-again').onclick = () => { si = 0; score = 0; tries = 0; go(); };
+      box.querySelector('#g-again').onclick = () => { si = 0; score = 0; tries = 0; completedTasks = 0; go(); };
       box.querySelector('#g-back').onclick = () => O.ui.close(); O.ui.live('Minijogo concluído. Pontuação ' + score + '.');
     }
     go(); O.ui.dialog(G.title, box);
