@@ -4,15 +4,16 @@
   'use strict';
   O.data = O.data || {};
   O.data.games = {
-    nzl: { title: 'Kapa haka e te reo Māori', maxScore: 600, stages: [
+    nzl: { title: 'Kapa haka e te reo Māori', maxScore: 600, scoreTasks: 4, starCount: 4, stages: [
       { type: 'order', title: 'Linha do tempo da revitalização', help: 'Clique nos marcos do primeiro ao último.', items: [
-        { t: 'Petição em defesa da língua', x: 'A mobilização de 1972 é um dos marcos da revitalização.' },
-        { t: 'Primeiro kōhanga reo', x: 'Foi o início da imersão linguística para crianças.' },
-        { t: 'Te reo Māori vira língua oficial', x: 'Hoje é uma das três línguas oficiais, ao lado do inglês e da NZSL.' }] },
+        { t: '1972: petição em defesa da língua', x: 'A mobilização de 1972 é um dos marcos da revitalização.' },
+        { t: '1982: primeiro kōhanga reo', x: 'Foi o início da imersão linguística para crianças.' },
+        { t: '1987: te reo Māori vira língua oficial', x: 'Hoje é uma das três línguas oficiais, ao lado do inglês e da NZSL.' }] },
       { type: 'pick', title: 'Artes e celebrações', help: 'Escolha a resposta certa.', q: [
         { q: 'O kapa haka se resume ao haka dos jogos esportivos?', o: ['Sim, é só o haka', 'Não: pode reunir haka, waiata, karanga, pao e discurso formal'], a: 1, x: 'É uma forma coletiva de artes performáticas Māori.' },
         { q: 'Com que frequência acontece o Te Matatini?', o: ['Todo ano', 'A cada dois anos (bienal)', 'A cada dez anos'], a: 1, x: 'É um festival bienal de kapa haka, com origem em 1972.' },
-        { q: 'O que marca o Matariki?', o: ['O Ano-Novo Māori, ligado ao aparecimento das Plêiades', 'O fim da colheita de inverno', 'A abertura do Te Matatini'], a: 0, x: 'É tempo de reunir a comunidade, recordar quem partiu e olhar para o futuro.' }] }] },
+        { q: 'O que marca o Matariki?', o: ['O Ano-Novo Māori, ligado ao aparecimento das Plêiades', 'O fim da colheita de inverno', 'A abertura do Te Matatini'], a: 0, x: 'É tempo de reunir a comunidade, recordar quem partiu e olhar para o futuro.' },
+        { q: 'Quais são exemplos de peças usadas por grupos de kapa haka?', o: ['Piupiu, pari e tīpare', 'Masi, ngatu e siapo', 'Rebbelib, mattang e conchas'], a: 0, x: 'Grupos de kapa haka usam peças como piupiu, pari e tīpare.' }] }] },
     vut: { title: 'Desenhos na areia', stages: [
       { type: 'sand', title: 'Repita a linha contínua', help: 'Observe o caminho e repita, ponto a ponto, sem levantar o dedo. Se errar, comece de novo.', p: [[0, 1, 2, 6, 10], [0, 4, 8, 9, 10, 6, 2, 3], [12, 8, 9, 5, 6, 10, 11, 7]] },
       { type: 'pick', title: 'Vanuatu em perguntas', help: 'Escolha a resposta certa.', q: [
